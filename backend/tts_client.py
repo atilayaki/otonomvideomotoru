@@ -84,16 +84,20 @@ class TTSClient:
                         except Exception:
                             speed = 1.1
             
-            self._generate_elevenlabs(
-                text=text,
-                voice_id=voice_id,
-                output_audio_path=output_audio_path,
-                output_ass_path=output_ass_path,
-                model_id=model_id,
-                stability=stability,
-                similarity_boost=similarity_boost,
-                speed=speed
-            )
+            try:
+                self._generate_elevenlabs(
+                    text=text,
+                    voice_id=voice_id,
+                    output_audio_path=output_audio_path,
+                    output_ass_path=output_ass_path,
+                    model_id=model_id,
+                    stability=stability,
+                    similarity_boost=similarity_boost,
+                    speed=speed
+                )
+            except Exception as e:
+                print(f"ElevenLabs failed: {e}. Falling back to Edge-TTS AhmetNeural.")
+                asyncio.run(self._generate_async(text, "tr-TR-AhmetNeural", output_audio_path, output_ass_path, rate))
         else:
             # Normalize Edge voice ID (remove 'edge:' prefix if present)
             edge_voice = voice.replace("edge:", "")
