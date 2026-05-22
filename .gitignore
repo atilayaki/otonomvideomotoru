@@ -1,0 +1,24 @@
+# Python
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.pyd
+.pytest_cache/
+backend/temp/
+backend/outputs/
+backend/test_downloads/
+.env
+backend/.env
+
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+.DS_Store
+*.local
+
+# System
+Thumbs.db
+ehthumbs.db
+Desktop.ini
